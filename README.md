@@ -37,6 +37,10 @@ The agent then works as a project manager that switches roles as needed:
 
 Small, low-risk changes only need a self-check. Commits, pushes and deployments still need your permission.
 
+## How authorization works
+
+Once work is approved, the tracker — not the latest message — is the record of what is authorized. Approved work continues across turns: naming one task puts it first but withdraws nothing else. Say "wait" or "only X" when you mean it; that is an explicit pause for the rest. Role titles, passing tests and running the skill itself grant no permissions — commits, pushes, deploys and anything destructive still follow your explicit yes.
+
 ## Changing sessions
 
 Before you leave:
@@ -51,7 +55,7 @@ The agent saves a checkpoint, gives you a filled-in opening prompt, and stops. P
 Use milestone-flow: resume from docs/TRACKER.md
 ```
 
-The new session compares the saved state with the actual files before it continues.
+Handoff only persists — it commits, pushes or deploys nothing by itself. The new session compares the saved state with the actual files before it continues, and reality wins: a reviewer in flight may come back as *unknown*, not failed, and your edits since the checkpoint are preserved.
 
 ## Keeping the tracker short
 
@@ -61,7 +65,7 @@ On a long project, finished work piles up in the tracker. When it gets too long 
 Use milestone-flow: archive the tracker
 ```
 
-It saves a complete copy next to the tracker, then shortens the original to open work, decisions in force, and one line per finished item. Nothing is deleted.
+It saves a complete copy next to the tracker, then shortens the original to open work, decisions in force, and one line per finished item. Nothing is deleted, and undoing is copying the archive back. The first archive in a project needs your yes; after that it runs under that approval. Evidence files are stricter: packing or removing them always needs your explicit approval for each exact batch — there is no standing permission, and nothing anywhere is deleted automatically.
 
 ## Choosing how reviews run
 
@@ -73,6 +77,8 @@ It saves a complete copy next to the tracker, then shortens the original to open
 If you never want the paste-it-yourself brief, add `no fallback` to `qa=subagent`. The agent then stops and asks when it cannot start a reviewer.
 
 The mode only changes how a required review is delivered. It never decides whether one is needed.
+
+Independent means fresh context that took no part in building the revision — a different model alone does not prove it, and the session that built the work can never supply it. A reviewer's PASS is input, not acceptance: work is accepted only when the criteria close with evidence. And gates move one way — once independent review is agreed, a deadline or a missing reviewer never downgrades it.
 
 ## Choosing models
 
@@ -96,7 +102,7 @@ qa: subagent
 lanes: build→<model>:<effort> | check→<model>:<effort>
 ```
 
-What you say in a message always wins over these settings.
+What you say in a message always wins over these settings. If you edit them mid-project, a resumed session keeps the values its checkpoint recorded, tells you the difference once, and applies the change only when you ask.
 
 ## Optional: quota-aware staffing (beta)
 
