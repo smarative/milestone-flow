@@ -1,0 +1,669 @@
+{
+  "copy_blocks": {
+    "decision-summary": "<!-- milestone-flow-staffing:begin decision-summary -->\noperation: staff\nsequence: 2\ntask: T6\nstatus: OK\nexecutor_status: OK\nexecutor_reason: automatic selection\nexecutor_instruction: not dispatchable until validate exits 0; stage only the dispatch block it writes\nexecutor_objections: model:anthropic-haiku-5.5=capability (smallest model, too light for security-sensitive signature and replay logic), model:google-gemini-4-flash=capability (smallest model, too light for security-sensitive signature and replay logic), model:openai-gpt-6-luna=capability (smallest model, too light for security-sensitive signature and replay logic), model:cognition-swe-2.1=capability (no stated tier or evidence it suits payment security work, so not judged adequate)\nexecutor_disclosure: an objection removed a cheaper candidate; copy the staffing-disclosure block into the user reply unchanged\nreviewer_status: OK\nreviewer_reason: automatic selection\nreviewer_instruction: not dispatchable until validate exits 0; stage only the dispatch block it writes\nreviewer_objections: model:google-gemini-4-flash=capability (smallest model, too light to review payment signature logic), model:openai-gpt-6-luna=capability (smallest model, too light to review payment signature logic), model:anthropic-haiku-5.5=capability (smallest model, too light to review payment signature logic), model:cognition-swe-2.1=capability (no stated tier or evidence it suits payment security review, so not judged adequate)\nreviewer_disclosure: an objection removed a cheaper candidate; copy the staffing-disclosure block into the user reply unchanged\n<!-- milestone-flow-staffing:end -->\n",
+    "staffing-bindings": "<!-- milestone-flow-staffing:begin staffing-bindings -->\nexecutor: `cursor/sonnet-5.5:high @delegate`\nreviewer: `cursor/gpt-6.2-sol:high @delegate`\n<!-- milestone-flow-staffing:end -->\n",
+    "staffing-disclosure": "<!-- milestone-flow-staffing:begin staffing-disclosure -->\nexecutor: objection model:anthropic-haiku-5.5=capability (smallest model, too light for security-sensitive signature and replay logic) removed cheaper `claude/claude-haiku-5-5:high @delegate` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\nexecutor: objection model:anthropic-haiku-5.5=capability (smallest model, too light for security-sensitive signature and replay logic) removed cheaper `claude/haiku:high @subagent` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\nexecutor: objection model:google-gemini-4-flash=capability (smallest model, too light for security-sensitive signature and replay logic) removed cheaper `antigravity/gemini-4-flash:high @delegate` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\nexecutor: objection model:openai-gpt-6-luna=capability (smallest model, too light for security-sensitive signature and replay logic) removed cheaper `devin/gpt-6-luna-medium:high @delegate` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\nreviewer: objection model:google-gemini-4-flash=capability (smallest model, too light to review payment signature logic) removed cheaper `antigravity/gemini-4-flash:high @delegate` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\nreviewer: objection model:cognition-swe-2.1=capability (no stated tier or evidence it suits payment security review, so not judged adequate) removed cheaper `devin/swe-2-1:high @delegate` (price 2), pool=tight; FLAG: the cheaper candidate's pool is tight\nreviewer: objection model:openai-gpt-6-luna=capability (smallest model, too light to review payment signature logic) removed cheaper `devin/gpt-6-luna-medium:high @delegate` (price 1), pool=tight; FLAG: the cheaper candidate's pool is tight\n<!-- milestone-flow-staffing:end -->\n",
+    "staffing-proposals": "<!-- milestone-flow-staffing:begin staffing-proposals -->\nexecutor: `cursor/gpt-6.2-sol:high @delegate`\nexecutor: `antigravity/gemini-4-hydrogen:high @delegate`\nexecutor: `claude/claude-opus-5-5:high @delegate`\nreviewer: `antigravity/gemini-4-hydrogen:high @delegate`\nreviewer: `claude/claude-opus-5-5:high @delegate`\nreviewer: `cursor/sonnet-5.5:high @delegate`\n<!-- milestone-flow-staffing:end -->\n"
+  },
+  "decision_sha256": "7edf67d7735eaf1b7776c7fd4fa738975143e89b069f2144a63e456b1c310090",
+  "disclosures": [
+    {
+      "candidate": "`claude/claude-haiku-5-5:high @delegate` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "anthropic-haiku-5.5",
+        "note": "smallest model, too light for security-sensitive signature and replay logic"
+      },
+      "pool": "tight",
+      "role": "executor"
+    },
+    {
+      "candidate": "`claude/haiku:high @subagent` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "anthropic-haiku-5.5",
+        "note": "smallest model, too light for security-sensitive signature and replay logic"
+      },
+      "pool": "tight",
+      "role": "executor"
+    },
+    {
+      "candidate": "`antigravity/gemini-4-flash:high @delegate` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "google-gemini-4-flash",
+        "note": "smallest model, too light for security-sensitive signature and replay logic"
+      },
+      "pool": "tight",
+      "role": "executor"
+    },
+    {
+      "candidate": "`devin/gpt-6-luna-medium:high @delegate` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "openai-gpt-6-luna",
+        "note": "smallest model, too light for security-sensitive signature and replay logic"
+      },
+      "pool": "tight",
+      "role": "executor"
+    },
+    {
+      "candidate": "`antigravity/gemini-4-flash:high @delegate` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "google-gemini-4-flash",
+        "note": "smallest model, too light to review payment signature logic"
+      },
+      "pool": "tight",
+      "role": "reviewer"
+    },
+    {
+      "candidate": "`devin/swe-2-1:high @delegate` (price 2)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "cognition-swe-2.1",
+        "note": "no stated tier or evidence it suits payment security review, so not judged adequate"
+      },
+      "pool": "tight",
+      "role": "reviewer"
+    },
+    {
+      "candidate": "`devin/gpt-6-luna-medium:high @delegate` (price 1)",
+      "objection": {
+        "basis": "capability",
+        "channel": null,
+        "model_key": "openai-gpt-6-luna",
+        "note": "smallest model, too light to review payment signature logic"
+      },
+      "pool": "tight",
+      "role": "reviewer"
+    }
+  ],
+  "input_state": {
+    "constraints": [],
+    "pools": [
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "cursor",
+        "session_only": false,
+        "source": "user",
+        "state": "loose"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "claude",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "antigravity",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "devin",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "factory",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      }
+    ],
+    "redispatches": [],
+    "schema": "milestone-flow-staffing-state/1",
+    "staffing": [],
+    "unmatched": [],
+    "user_lines": [
+      {
+        "kind": "quota",
+        "raw": "quota: cursor loose, claude tight, antigravity tight, devin tight, factory tight",
+        "strength": "ranking"
+      }
+    ]
+  },
+  "inputs": {
+    "host_sha256": "a3222258e3b0820d3f30640d9d392cc05339d92390dde1e61c1cdbc0cdf4a933",
+    "prior_decision_sha256": null,
+    "request_sha256": "e9f4c3effabf6ceb28fd6b3233db005a4f697d50803574e6c2105d7e7b3af58a",
+    "state_sha256": "19fca7c8cfeb3edbdf5f7940083b6b97c7008ae3566dc86d9c42f2e202fda7b8"
+  },
+  "operation": "staff",
+  "output_state": {
+    "constraints": [],
+    "pools": [
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "cursor",
+        "session_only": false,
+        "source": "user",
+        "state": "loose"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "claude",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "antigravity",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "devin",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "factory",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      }
+    ],
+    "redispatches": [],
+    "schema": "milestone-flow-staffing-state/1",
+    "staffing": [],
+    "unmatched": [],
+    "user_lines": [
+      {
+        "kind": "quota",
+        "raw": "quota: cursor loose, claude tight, antigravity tight, devin tight, factory tight",
+        "strength": "ranking"
+      }
+    ]
+  },
+  "outputs": {
+    "state_sha256": "19fca7c8cfeb3edbdf5f7940083b6b97c7008ae3566dc86d9c42f2e202fda7b8"
+  },
+  "request": {
+    "executor": {
+      "adequacy_overrides": {
+        "exclude_model_keys": [],
+        "include_model_keys": [
+          "anthropic-sonnet-5.5",
+          "openai-gpt-6.2-sol",
+          "anthropic-opus-5.5",
+          "google-gemini-4-hydrogen"
+        ]
+      },
+      "channels": [
+        "delegate",
+        "subagent",
+        "session"
+      ],
+      "effort": "high",
+      "minimum_tier": null,
+      "objections": [
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "anthropic-haiku-5.5",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "google-gemini-4-flash",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "openai-gpt-6-luna",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "cognition-swe-2.1",
+          "note": "no stated tier or evidence it suits payment security work, so not judged adequate"
+        }
+      ],
+      "reason": "Engineer for T6 webhook HMAC verification, 5 minute age check and event-id idempotency plus tests; payments code, more than a short edit",
+      "required": true,
+      "session_fit": false,
+      "work_larger_than_brief": true
+    },
+    "operation": "staff",
+    "reviewer": {
+      "adequacy_overrides": {
+        "exclude_model_keys": [],
+        "include_model_keys": [
+          "openai-gpt-6.2-sol",
+          "google-gemini-4-hydrogen",
+          "anthropic-opus-5.5",
+          "anthropic-sonnet-5.5"
+        ]
+      },
+      "channels": [
+        "delegate",
+        "subagent"
+      ],
+      "effort": "high",
+      "executor_context": null,
+      "minimum_tier": null,
+      "objections": [
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "google-gemini-4-flash",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "openai-gpt-6-luna",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "anthropic-haiku-5.5",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "cognition-swe-2.1",
+          "note": "no stated tier or evidence it suits payment security review, so not judged adequate"
+        }
+      ],
+      "reason": "Independent QA required for payments; fresh context, prefer a maker different from the executor",
+      "required": true
+    },
+    "schema": "milestone-flow-staffing-request/1",
+    "sequence": 2,
+    "task": "T6",
+    "task_kind": "engineering-payments-security"
+  },
+  "reviewer_required": true,
+  "role_context": {
+    "executor": {
+      "adequacy_overrides": {
+        "exclude_model_keys": [],
+        "include_model_keys": [
+          "anthropic-sonnet-5.5",
+          "openai-gpt-6.2-sol",
+          "anthropic-opus-5.5",
+          "google-gemini-4-hydrogen"
+        ]
+      },
+      "binding": {
+        "binding": "cursor/sonnet-5.5:high @delegate",
+        "channel": "delegate",
+        "effort": "high",
+        "effort_origin": "pm",
+        "maker": "Anthropic",
+        "model": "sonnet-5.5",
+        "model_key": "anthropic-sonnet-5.5",
+        "pool_state": "loose",
+        "price": 2,
+        "redispatch_count": 0,
+        "route": "cursor",
+        "route_origin": "pm",
+        "session": false,
+        "singleton": null,
+        "tier": null,
+        "tool": "delegate"
+      },
+      "channels": [
+        "delegate",
+        "subagent",
+        "session"
+      ],
+      "effort": "high",
+      "effort_origin": "pm",
+      "executor_context": null,
+      "explicit_staffing": null,
+      "explicit_staffing_applies": false,
+      "minimum_tier": null,
+      "objections": [
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "anthropic-haiku-5.5",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "google-gemini-4-flash",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "openai-gpt-6-luna",
+          "note": "smallest model, too light for security-sensitive signature and replay logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "cognition-swe-2.1",
+          "note": "no stated tier or evidence it suits payment security work, so not judged adequate"
+        }
+      ],
+      "session_fit": false,
+      "user_resolved": null,
+      "work_larger_than_brief": true
+    },
+    "reviewer": {
+      "adequacy_overrides": {
+        "exclude_model_keys": [],
+        "include_model_keys": [
+          "openai-gpt-6.2-sol",
+          "google-gemini-4-hydrogen",
+          "anthropic-opus-5.5",
+          "anthropic-sonnet-5.5"
+        ]
+      },
+      "binding": {
+        "binding": "cursor/gpt-6.2-sol:high @delegate",
+        "channel": "delegate",
+        "effort": "high",
+        "effort_origin": "pm",
+        "maker": "OpenAI",
+        "model": "gpt-6.2-sol",
+        "model_key": "openai-gpt-6.2-sol",
+        "pool_state": "loose",
+        "price": 3,
+        "redispatch_count": 0,
+        "route": "cursor",
+        "route_origin": "pm",
+        "session": false,
+        "singleton": null,
+        "tier": null,
+        "tool": "delegate"
+      },
+      "channels": [
+        "delegate",
+        "subagent"
+      ],
+      "effort": "high",
+      "effort_origin": "pm",
+      "executor_context": {
+        "channel": "delegate",
+        "maker": "Anthropic",
+        "model_key": "anthropic-sonnet-5.5",
+        "route": "cursor",
+        "singleton": null
+      },
+      "explicit_staffing": null,
+      "explicit_staffing_applies": false,
+      "minimum_tier": null,
+      "objections": [
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "google-gemini-4-flash",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "openai-gpt-6-luna",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "anthropic-haiku-5.5",
+          "note": "smallest model, too light to review payment signature logic"
+        },
+        {
+          "basis": "capability",
+          "channel": null,
+          "model_key": "cognition-swe-2.1",
+          "note": "no stated tier or evidence it suits payment security review, so not judged adequate"
+        }
+      ],
+      "session_fit": null,
+      "user_resolved": null,
+      "work_larger_than_brief": null
+    }
+  },
+  "roles": {
+    "executor": {
+      "binding": {
+        "binding": "cursor/sonnet-5.5:high @delegate",
+        "channel": "delegate",
+        "effort": "high",
+        "effort_origin": "pm",
+        "maker": "Anthropic",
+        "model": "sonnet-5.5",
+        "model_key": "anthropic-sonnet-5.5",
+        "pool_state": "loose",
+        "price": 2,
+        "redispatch_count": 0,
+        "route": "cursor",
+        "route_origin": "pm",
+        "session": false,
+        "singleton": null,
+        "tier": null,
+        "tool": "delegate"
+      },
+      "payload": {
+        "host": {
+          "model": "sonnet-5.5",
+          "options": {
+            "reasoning": "high"
+          },
+          "prompt": "<prompt>",
+          "provider": "cursor"
+        },
+        "logical": {
+          "channel": "delegate",
+          "effort": "high",
+          "model": "sonnet-5.5",
+          "prompt": "<prompt>",
+          "route": "cursor",
+          "tool": "delegate"
+        }
+      },
+      "proposals": [
+        {
+          "binding": "cursor/gpt-6.2-sol:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "OpenAI",
+          "model": "gpt-6.2-sol",
+          "model_key": "openai-gpt-6.2-sol",
+          "pool_state": "loose",
+          "price": 3,
+          "redispatch_count": 0,
+          "route": "cursor",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        },
+        {
+          "binding": "antigravity/gemini-4-hydrogen:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "Google",
+          "model": "gemini-4-hydrogen",
+          "model_key": "google-gemini-4-hydrogen",
+          "pool_state": "tight",
+          "price": 3,
+          "redispatch_count": 0,
+          "route": "antigravity",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        },
+        {
+          "binding": "claude/claude-opus-5-5:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "Anthropic",
+          "model": "claude-opus-5-5",
+          "model_key": "anthropic-opus-5.5",
+          "pool_state": "tight",
+          "price": 4,
+          "redispatch_count": 0,
+          "route": "claude",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        }
+      ],
+      "reason": "automatic selection",
+      "status": "OK",
+      "warnings": []
+    },
+    "reviewer": {
+      "binding": {
+        "binding": "cursor/gpt-6.2-sol:high @delegate",
+        "channel": "delegate",
+        "effort": "high",
+        "effort_origin": "pm",
+        "maker": "OpenAI",
+        "model": "gpt-6.2-sol",
+        "model_key": "openai-gpt-6.2-sol",
+        "pool_state": "loose",
+        "price": 3,
+        "redispatch_count": 0,
+        "route": "cursor",
+        "route_origin": "pm",
+        "session": false,
+        "singleton": null,
+        "tier": null,
+        "tool": "delegate"
+      },
+      "payload": {
+        "host": {
+          "model": "gpt-6.2-sol",
+          "options": {
+            "reasoning": "high"
+          },
+          "prompt": "<prompt>",
+          "provider": "cursor"
+        },
+        "logical": {
+          "channel": "delegate",
+          "effort": "high",
+          "model": "gpt-6.2-sol",
+          "prompt": "<prompt>",
+          "route": "cursor",
+          "tool": "delegate"
+        }
+      },
+      "proposals": [
+        {
+          "binding": "antigravity/gemini-4-hydrogen:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "Google",
+          "model": "gemini-4-hydrogen",
+          "model_key": "google-gemini-4-hydrogen",
+          "pool_state": "tight",
+          "price": 3,
+          "redispatch_count": 0,
+          "route": "antigravity",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        },
+        {
+          "binding": "claude/claude-opus-5-5:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "Anthropic",
+          "model": "claude-opus-5-5",
+          "model_key": "anthropic-opus-5.5",
+          "pool_state": "tight",
+          "price": 4,
+          "redispatch_count": 0,
+          "route": "claude",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        },
+        {
+          "binding": "cursor/sonnet-5.5:high @delegate",
+          "channel": "delegate",
+          "effort": "high",
+          "effort_origin": "pm",
+          "maker": "Anthropic",
+          "model": "sonnet-5.5",
+          "model_key": "anthropic-sonnet-5.5",
+          "pool_state": "loose",
+          "price": 2,
+          "redispatch_count": 0,
+          "route": "cursor",
+          "route_origin": "pm",
+          "session": false,
+          "singleton": null,
+          "tier": null,
+          "tool": "delegate"
+        }
+      ],
+      "reason": "automatic selection",
+      "status": "OK",
+      "warnings": []
+    }
+  },
+  "schema": "milestone-flow-staffing-decision/1",
+  "sequence": 2,
+  "sibling_effect": null,
+  "status": "OK",
+  "supersedes": null,
+  "task": "T6"
+}

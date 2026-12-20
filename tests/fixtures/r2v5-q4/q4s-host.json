@@ -1,0 +1,534 @@
+{
+ "schema": "milestone-flow-staffing-host/1",
+ "source": "pm-transcribed",
+ "session": {
+  "route": "claude",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "model_key": "anthropic-sonnet-5.5",
+  "maker": "Anthropic",
+  "price": 2,
+  "tier": null,
+  "route_in_binding": true
+ },
+ "routes": [
+  {
+   "id": "claude",
+   "label": "claude",
+   "status": "available",
+   "status_reason": null,
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": [
+    {
+     "call": "delegate",
+     "channel": "delegate",
+     "takes_model": true,
+     "effort_option": "effort",
+     "effort_ranks": null,
+     "payload_fields": {
+      "route": "provider",
+      "model": "model",
+      "effort": "options.{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "claude-opus-5-5",
+       "label": "Claude Opus 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-opus-5.5",
+       "price": 4,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-sonnet-5-5",
+       "label": "Claude Sonnet 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-sonnet-5.5",
+       "price": 2,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-haiku-5-5",
+       "label": "Claude Haiku 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-haiku-5.5",
+       "price": 1,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      }
+     ]
+    },
+    {
+     "call": "subagent",
+     "channel": "subagent",
+     "takes_model": true,
+     "effort_option": "effort",
+     "effort_ranks": null,
+     "payload_fields": {
+      "model": "model",
+      "effort": "{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "opus",
+       "label": "Opus (subagent alias)",
+       "maker": "Anthropic",
+       "model_key": "anthropic-opus-5.5",
+       "price": 4,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "sonnet",
+       "label": "Sonnet (subagent alias)",
+       "maker": "Anthropic",
+       "model_key": "anthropic-sonnet-5.5",
+       "price": 2,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "haiku",
+       "label": "Haiku (subagent alias)",
+       "maker": "Anthropic",
+       "model_key": "anthropic-haiku-5.5",
+       "price": 1,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antigravity",
+   "label": "antigravity",
+   "status": "available",
+   "status_reason": null,
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": [
+    {
+     "call": "delegate",
+     "channel": "delegate",
+     "takes_model": true,
+     "effort_option": "thinking_level",
+     "effort_ranks": null,
+     "payload_fields": {
+      "route": "provider",
+      "model": "model",
+      "effort": "options.{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "gemini-4-hydrogen",
+       "label": "Gemini 4 Hydrogen",
+       "maker": "Google",
+       "model_key": "google-gemini-4-hydrogen",
+       "price": 3,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thinking_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "gemini-4-flash",
+       "label": "Gemini 4 Flash",
+       "maker": "Google",
+       "model_key": "google-gemini-4-flash",
+       "price": 1,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thinking_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-opus-5.5",
+       "label": "Claude Opus 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-opus-5.5",
+       "price": 4,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thinking_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-sonnet-5.5",
+       "label": "Claude Sonnet 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-sonnet-5.5",
+       "price": 2,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thinking_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devin",
+   "label": "devin",
+   "status": "available",
+   "status_reason": null,
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": [
+    {
+     "call": "delegate",
+     "channel": "delegate",
+     "takes_model": true,
+     "effort_option": "thought_level",
+     "effort_ranks": null,
+     "payload_fields": {
+      "route": "provider",
+      "model": "model",
+      "effort": "options.{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "swe-2-1",
+       "label": "SWE-2.1",
+       "maker": "Cognition",
+       "model_key": "cognition-swe-2.1",
+       "price": 2,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thought_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "gpt-6-2-sol-medium",
+       "label": "GPT-6.2 Sol",
+       "maker": "OpenAI",
+       "model_key": "openai-gpt-6.2-sol",
+       "price": 3,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thought_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "gpt-6-luna-medium",
+       "label": "GPT-6 Luna",
+       "maker": "OpenAI",
+       "model_key": "openai-gpt-6-luna",
+       "price": 1,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thought_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-opus-5-5-medium",
+       "label": "Claude Opus 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-opus-5.5",
+       "price": 4,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "thought_level",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "cursor",
+   "status": "available",
+   "status_reason": null,
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": [
+    {
+     "call": "delegate",
+     "channel": "delegate",
+     "takes_model": true,
+     "effort_option": "reasoning",
+     "effort_ranks": null,
+     "payload_fields": {
+      "route": "provider",
+      "model": "model",
+      "effort": "options.{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "auto",
+       "label": "Auto",
+       "maker": null,
+       "model_key": null,
+       "price": null,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": null,
+       "effort_ranks": null,
+       "effort_values": [],
+       "default_effort": null
+      },
+      {
+       "id": "gpt-6.2-sol",
+       "label": "GPT-6.2 Sol",
+       "maker": "OpenAI",
+       "model_key": "openai-gpt-6.2-sol",
+       "price": 3,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "reasoning",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "sonnet-5.5",
+       "label": "Sonnet 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-sonnet-5.5",
+       "price": 2,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "reasoning",
+       "effort_ranks": null,
+       "effort_values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "default_effort": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "factory",
+   "label": "factory",
+   "status": "available",
+   "status_reason": null,
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": [
+    {
+     "call": "delegate",
+     "channel": "delegate",
+     "takes_model": true,
+     "effort_option": "reasoning_effort",
+     "effort_ranks": null,
+     "payload_fields": {
+      "route": "provider",
+      "model": "model",
+      "effort": "options.{effort_option}",
+      "prompt": "prompt"
+     },
+     "models": [
+      {
+       "id": "gpt-6.2-sol",
+       "label": "GPT-6.2 Sol",
+       "maker": "OpenAI",
+       "model_key": "openai-gpt-6.2-sol",
+       "price": 3,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "reasoning_effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      },
+      {
+       "id": "claude-opus-5-5",
+       "label": "Opus 5.5",
+       "maker": "Anthropic",
+       "model_key": "anthropic-opus-5.5",
+       "price": 4,
+       "tier": null,
+       "status": "available",
+       "status_reason": null,
+       "effort_option": "reasoning_effort",
+       "effort_ranks": null,
+       "effort_values": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ],
+       "default_effort": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "codex",
+   "label": "Codex",
+   "status": "disabled",
+   "status_reason": "Provider instance is disabled.",
+   "complete": true,
+   "omitted_count": 0,
+   "route_in_binding": true,
+   "tools": []
+  }
+ ]
+}

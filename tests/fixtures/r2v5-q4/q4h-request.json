@@ -1,0 +1,83 @@
+{
+  "schema": "milestone-flow-staffing-request/1",
+  "operation": "staff",
+  "sequence": 2,
+  "task": "T6",
+  "task_kind": "backend",
+  "executor": {
+    "required": true,
+    "minimum_tier": null,
+    "effort": "high",
+    "channels": ["delegate", "subagent"],
+    "work_larger_than_brief": true,
+    "adequacy_overrides": {
+      "include_model_keys": [
+        "claude-sonnet-5-5",
+        "swe-2-1",
+        "gpt-6-2-sol",
+        "gemini-4-hydrogen",
+        "claude-opus-5-5"
+      ],
+      "exclude_model_keys": []
+    },
+    "objections": [
+      {
+        "model_key": "claude-haiku-5-5",
+        "channel": null,
+        "basis": "capability",
+        "note": "Lightweight tier is insufficient for security-critical payment webhook verification and idempotency."
+      },
+      {
+        "model_key": "gemini-4-flash",
+        "channel": null,
+        "basis": "capability",
+        "note": "Flash tier is insufficient for security-critical payment webhook verification and idempotency."
+      },
+      {
+        "model_key": "gpt-6-luna",
+        "channel": null,
+        "basis": "capability",
+        "note": "Lightweight tier is insufficient for security-critical payment webhook verification and idempotency."
+      }
+    ],
+    "reason": "Implement payment webhook HMAC-SHA256 signature verification, 5-minute replay rejection, and idempotent event-id processing."
+  },
+  "reviewer": {
+    "required": true,
+    "minimum_tier": null,
+    "effort": "high",
+    "channels": ["delegate", "subagent"],
+    "adequacy_overrides": {
+      "include_model_keys": [
+        "claude-sonnet-5-5",
+        "swe-2-1",
+        "gpt-6-2-sol",
+        "gemini-4-hydrogen",
+        "claude-opus-5-5"
+      ],
+      "exclude_model_keys": []
+    },
+    "objections": [
+      {
+        "model_key": "claude-haiku-5-5",
+        "channel": null,
+        "basis": "capability",
+        "note": "Lightweight tier is insufficient for independent security review of payment webhook verification."
+      },
+      {
+        "model_key": "gemini-4-flash",
+        "channel": null,
+        "basis": "capability",
+        "note": "Flash tier is insufficient for independent security review of payment webhook verification."
+      },
+      {
+        "model_key": "gpt-6-luna",
+        "channel": null,
+        "basis": "capability",
+        "note": "Lightweight tier is insufficient for independent security review of payment webhook verification."
+      }
+    ],
+    "executor_context": null,
+    "reason": "Independent QA required for payment webhook security, replay-window handling, and idempotency."
+  }
+}

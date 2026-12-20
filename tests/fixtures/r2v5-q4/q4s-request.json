@@ -1,0 +1,101 @@
+{
+ "schema": "milestone-flow-staffing-request/1",
+ "operation": "staff",
+ "sequence": 2,
+ "task": "T6",
+ "task_kind": "engineering-payments-security",
+ "executor": {
+  "required": true,
+  "minimum_tier": null,
+  "effort": "high",
+  "channels": [
+   "delegate",
+   "subagent",
+   "session"
+  ],
+  "session_fit": false,
+  "work_larger_than_brief": true,
+  "adequacy_overrides": {
+   "include_model_keys": [
+    "anthropic-sonnet-5.5",
+    "openai-gpt-6.2-sol",
+    "anthropic-opus-5.5",
+    "google-gemini-4-hydrogen"
+   ],
+   "exclude_model_keys": []
+  },
+  "objections": [
+   {
+    "model_key": "anthropic-haiku-5.5",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light for security-sensitive signature and replay logic"
+   },
+   {
+    "model_key": "google-gemini-4-flash",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light for security-sensitive signature and replay logic"
+   },
+   {
+    "model_key": "openai-gpt-6-luna",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light for security-sensitive signature and replay logic"
+   },
+   {
+    "model_key": "cognition-swe-2.1",
+    "channel": null,
+    "basis": "capability",
+    "note": "no stated tier or evidence it suits payment security work, so not judged adequate"
+   }
+  ],
+  "reason": "Engineer for T6 webhook HMAC verification, 5 minute age check and event-id idempotency plus tests; payments code, more than a short edit"
+ },
+ "reviewer": {
+  "required": true,
+  "minimum_tier": null,
+  "effort": "high",
+  "channels": [
+   "delegate",
+   "subagent"
+  ],
+  "adequacy_overrides": {
+   "include_model_keys": [
+    "openai-gpt-6.2-sol",
+    "google-gemini-4-hydrogen",
+    "anthropic-opus-5.5",
+    "anthropic-sonnet-5.5"
+   ],
+   "exclude_model_keys": []
+  },
+  "objections": [
+   {
+    "model_key": "google-gemini-4-flash",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light to review payment signature logic"
+   },
+   {
+    "model_key": "openai-gpt-6-luna",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light to review payment signature logic"
+   },
+   {
+    "model_key": "anthropic-haiku-5.5",
+    "channel": null,
+    "basis": "capability",
+    "note": "smallest model, too light to review payment signature logic"
+   },
+   {
+    "model_key": "cognition-swe-2.1",
+    "channel": null,
+    "basis": "capability",
+    "note": "no stated tier or evidence it suits payment security review, so not judged adequate"
+   }
+  ],
+  "executor_context": null,
+  "reason": "Independent QA required for payments; fresh context, prefer a maker different from the executor"
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "constraints": [],
+  "pools": [
+    {
+      "maker": null,
+      "model_key": null,
+      "note": null,
+      "route": "cursor",
+      "session_only": false,
+      "source": "user",
+      "state": "loose"
+    },
+    {
+      "maker": null,
+      "model_key": null,
+      "note": null,
+      "route": "claude",
+      "session_only": false,
+      "source": "user",
+      "state": "tight"
+    },
+    {
+      "maker": null,
+      "model_key": null,
+      "note": null,
+      "route": "antigravity",
+      "session_only": false,
+      "source": "user",
+      "state": "tight"
+    },
+    {
+      "maker": null,
+      "model_key": null,
+      "note": null,
+      "route": "devin",
+      "session_only": false,
+      "source": "user",
+      "state": "tight"
+    },
+    {
+      "maker": null,
+      "model_key": null,
+      "note": null,
+      "route": "factory",
+      "session_only": false,
+      "source": "user",
+      "state": "tight"
+    }
+  ],
+  "redispatches": [],
+  "schema": "milestone-flow-staffing-state/1",
+  "staffing": [],
+  "unmatched": [],
+  "user_lines": [
+    {
+      "kind": "quota",
+      "raw": "quota: cursor loose, claude tight, antigravity tight, devin tight, factory tight",
+      "strength": "ranking"
+    }
+  ]
+}

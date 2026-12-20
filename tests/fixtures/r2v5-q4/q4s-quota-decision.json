@@ -1,0 +1,147 @@
+{
+  "copy_blocks": {
+    "decision-summary": "<!-- milestone-flow-staffing:begin decision-summary -->\noperation: state_update\nsequence: 1\ntask: None\nstatus: OK\n<!-- milestone-flow-staffing:end -->\n"
+  },
+  "decision_sha256": "af68255e0cb3059c73640415af39fdd4137b6bc845db656015e8a59e3bc406f3",
+  "input_state": {
+    "constraints": [],
+    "pools": [],
+    "redispatches": [],
+    "schema": "milestone-flow-staffing-state/1",
+    "staffing": [],
+    "unmatched": [],
+    "user_lines": []
+  },
+  "inputs": {
+    "host_sha256": "a3222258e3b0820d3f30640d9d392cc05339d92390dde1e61c1cdbc0cdf4a933",
+    "prior_decision_sha256": null,
+    "request_sha256": "002d4e1289cde0633fbb54d608920ca3a1e255b9583c6ce0f06b806e379d9617",
+    "state_sha256": "8b54d2e97c4d9d73d33d5fe04d6fe4e756b7b6ffb033a38497873b4811e39204"
+  },
+  "operation": "state_update",
+  "output_state": {
+    "constraints": [],
+    "pools": [
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "cursor",
+        "session_only": false,
+        "source": "user",
+        "state": "loose"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "claude",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "antigravity",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "devin",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "note": null,
+        "route": "factory",
+        "session_only": false,
+        "source": "user",
+        "state": "tight"
+      }
+    ],
+    "redispatches": [],
+    "schema": "milestone-flow-staffing-state/1",
+    "staffing": [],
+    "unmatched": [],
+    "user_lines": [
+      {
+        "kind": "quota",
+        "raw": "quota: cursor loose, claude tight, antigravity tight, devin tight, factory tight",
+        "strength": "ranking"
+      }
+    ]
+  },
+  "outputs": {
+    "state_sha256": "19fca7c8cfeb3edbdf5f7940083b6b97c7008ae3566dc86d9c42f2e202fda7b8"
+  },
+  "request": {
+    "append_user_lines": [
+      {
+        "kind": "quota",
+        "raw": "quota: cursor loose, claude tight, antigravity tight, devin tight, factory tight",
+        "strength": "ranking"
+      }
+    ],
+    "clear_user_pool_scopes": [],
+    "mark_unmatched_reported": [],
+    "operation": "state_update",
+    "schema": "milestone-flow-staffing-request/1",
+    "sequence": 1,
+    "set_constraints": null,
+    "set_staffing": null,
+    "upsert_pools": [
+      {
+        "maker": null,
+        "model_key": null,
+        "route": "cursor",
+        "state": "loose"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "route": "claude",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "route": "antigravity",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "route": "devin",
+        "state": "tight"
+      },
+      {
+        "maker": null,
+        "model_key": null,
+        "route": "factory",
+        "state": "tight"
+      }
+    ],
+    "upsert_unmatched": []
+  },
+  "reviewer_required": false,
+  "role_context": {
+    "executor": null,
+    "reviewer": null
+  },
+  "roles": {},
+  "schema": "milestone-flow-staffing-decision/1",
+  "sequence": 1,
+  "sibling_effect": null,
+  "status": "OK",
+  "supersedes": null,
+  "task": null
+}
