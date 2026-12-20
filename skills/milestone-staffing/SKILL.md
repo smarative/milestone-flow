@@ -5,7 +5,7 @@ description: Use when a milestone-flow session chooses an executor, reviewer, mo
 
 # Milestone Staffing
 
-Beta add-on to the `milestone-flow` skill. Skill revision: `0.3.0`; record it in each checkpoint and handoff you save. Use it to choose who executes a role or review: session or delegate, model and effort. It never changes review requirements, eligibility, scope or permissions; the `milestone-flow` protocol decides those. Role cards, checkpoints, the QA dispatch lifecycle and the manual relay named below are defined there. If `milestone-flow` is not installed, say so and stop.
+Beta add-on to the `milestone-flow` skill. Skill revision: `0.3.1`; record it in each checkpoint and handoff you save. Use it to choose who executes a role or review: session or delegate, model and effort. It never changes review requirements, eligibility, scope or permissions; the `milestone-flow` protocol decides those. Role cards, checkpoints, the QA dispatch lifecycle and the manual relay named below are defined there. If `milestone-flow` is not installed, say so and stop.
 
 `<skill>` below is the absolute path of the directory holding this file. The command lines use `python3` and POSIX `\` line continuations; on Windows use `py` or `python` as installed, with the shell's own continuation style or single-line commands.
 

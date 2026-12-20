@@ -3584,6 +3584,17 @@ class StaffingResolverTests(unittest.TestCase):
         wrong_decision = resolve_staff(wrong, state, req)
         self.assertNotEqual(wrong_decision["roles"]["executor"]["status"], "OK")
 
+    def test_135_summary_path_spelling_does_not_change_bytes(self):
+        # the same files named with redundant separators or dot segments are the same files:
+        # embedded path lines must not make byte-identity depend on the spelling (Windows
+        # agents mix forward- and backslashes when they combine documented commands with pathlib)
+        state = empty_state()
+        canonical = st.generate_summary(self.host, state, "/tmp/e/state.json", "/tmp/e/host.json",
+                                        "/tmp/e/capability.md", "/tmp/e/capability-summary.md", "0" * 64)
+        variant = st.generate_summary(self.host, state, "/tmp/e/./state.json", "/tmp//e/host.json",
+                                      "/tmp/e/../e/capability.md", "/tmp/e/./capability-summary.md", "0" * 64)
+        self.assertEqual(canonical, variant)
+
 
 if __name__ == "__main__":
     unittest.main()

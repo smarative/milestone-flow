@@ -11,6 +11,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -2796,6 +2797,13 @@ def sorted_pool_items(state):
 
 
 def generate_summary(host, state, state_path, host_path, capability_path, summary_path, capability_hash):
+    # byte-identity must depend on the file, not the spelling: agents mix separators and
+    # dot segments when they combine documented commands with pathlib-built paths
+    host_path = os.path.normpath(str(host_path))
+    capability_path = os.path.normpath(str(capability_path))
+    summary_path = os.path.normpath(str(summary_path))
+    if state_path is not None:
+        state_path = os.path.normpath(str(state_path))
     s = host.get("session") or {}
     lines = [
         f"host_path: {host_path}",

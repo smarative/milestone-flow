@@ -13,7 +13,7 @@ This file is the always-visible operational core; read it in full. On activation
 
 A `tracker:` line in the project settings names the tracker; otherwise use an existing issue board, spreadsheet, or document. If none exists, create one minimal local tracker following project conventions — `.milestone-flow/TRACKER.md`, or under `.devin/milestone-flow/` when only that legacy directory already holds flow state (`.devin/milestone-flow/` is the state directory earlier versions of this skill used; it is kept for continuity, not because of the host it names). Ask only when the project or authoritative source cannot be determined.
 
-Skill revision: `0.3.0`. Record it in each checkpoint and handoff you save.
+Skill revision: `0.3.1`. Record it in each checkpoint and handoff you save.
 
 ## Read by action
 

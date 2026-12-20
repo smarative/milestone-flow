@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 (2026-12-20)
+
+### Fixed
+
+- `generate_summary` normalizes embedded artifact paths with `os.path.normpath`, so byte-identity depends on the file rather than the spelling. Windows agents mixing documented forward-slash commands with pathlib-built backslash paths — or any caller using dot segments or duplicate separators — no longer fail validation with spurious summary byte mismatches.
+
+### CI
+
+- Test matrix covers the oldest and newest supported Python (3.11, 3.14) on ubuntu-latest and windows-latest; 3.9/3.10 are end-of-life and unavailable on current runners.
+
 ## 0.3.0 (2026-12-20)
 
 Host-agnostic revision.
