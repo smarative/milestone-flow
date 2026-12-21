@@ -1,0 +1,49 @@
+name: release-packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach skill .zip bundles to (e.g. v0.3.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+      - name: Ensure packager exists on historical tags
+        if: inputs.tag != ''
+        run: |
+          if [ ! -f scripts/package_skills.py ]; then
+            git checkout origin/main -- scripts/package_skills.py
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/package_skills.py --out-dir dist
+      - name: Attach skill archives to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" dist/milestone-flow.zip dist/milestone-staffing.zip --clobber
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Release $TAG not found; create the GitHub Release or re-run via workflow_dispatch." >&2
+          exit 1

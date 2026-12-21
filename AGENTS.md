@@ -6,17 +6,19 @@ This repository is the only place to edit the skills. Installed copies (`~/.agen
 
 - `skills/milestone-flow/` — the core skill, installed verbatim
 - `skills/milestone-staffing/` — the staffing add-on, installed verbatim
-- `tests/` — the resolver test suite and fixtures
+- `.agents/skills.json` — discovery manifest so Antigravity loads `skills/` when opening or attaching this repo
+- `scripts/package_skills.py` — builds clean `<skill>.zip` bundles for Claude.ai, Claude Desktop, ChatGPT and remote uploads
+- `tests/` — the resolver and cross-host portability test suites and fixtures
 - `docs/` — user-facing guides
 
 ## Verify
 
 ```sh
-python3 tests/test_staffing.py
+python3 -m unittest discover -s tests
 ```
 
-Full resolver suite, about 15 seconds, standard library only. It must pass before any commit.
+Full resolver and portability suite, about 15 seconds, standard library only. It must pass before any commit.
 
 ## Release checklist
 
-The `Skill revision` lines in both skills' SKILL.md files, the CHANGELOG section, and the git tag are one logical version: move them together. Tag as `v<revision>`.
+The `Skill revision` lines in both skills' SKILL.md files, the CHANGELOG section, and the git tag are one logical version: move them together. Tag as `v<revision>` (pushing a `v*` tag attaches `milestone-flow.zip` and `milestone-staffing.zip` to the GitHub Release).

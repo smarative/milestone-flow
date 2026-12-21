@@ -13,14 +13,16 @@ It works for code, design, research and writing. It is plain Markdown, with noth
 ## Install
 
 ```sh
-npx skills add smarative/milestone-flow --skill milestone-flow
+npx skills@latest add smarative/milestone-flow --skill milestone-flow
 ```
 
-Add `-g` to install it for all your projects.
+Add `-g` to install it for all your projects. If an agent runs the command for you — or your project spans Claude Code and `.agents/skills` hosts — name your hosts with `-a` (for example `-a antigravity -a claude-code -a codex`) so every host gets linked.
+
+For **Claude.ai, Claude Desktop and ChatGPT**, download `milestone-flow.zip` from [Releases](https://github.com/smarative/milestone-flow/releases/latest) and upload it in your app's Skills settings. See [Host setup and troubleshooting](docs/hosts.md) for T3 Code, remote sessions, Gemini CLI and reload commands.
 
 ## Quickstart
 
-Describe the outcome, not the roles:
+Describe the outcome, not the roles (or invoke `/milestone-flow`, `$milestone-flow` in Codex, `@milestone-flow` in ChatGPT):
 
 ```text
 Use the milestone-flow skill with qa=subagent.
@@ -109,7 +111,7 @@ What you say in a message always wins over these settings. If you edit them mid-
 If you juggle several providers and quotas, the `milestone-staffing` add-on ranks the available models, records each choice, and can retry once on another route after a quota rejection. It needs Python 3.
 
 ```sh
-npx skills add smarative/milestone-flow --skill milestone-staffing
+npx skills@latest add smarative/milestone-flow --skill milestone-staffing
 ```
 
 See [Steering models and quota](docs/staffing.md). Most people should start without it.
@@ -124,6 +126,6 @@ Milestone Flow adds process, so it is a poor fit for quick, throwaway edits. It 
 python3 -m unittest discover -s tests
 ```
 
-The tests cover the staffing resolver. The core skill is instructions only: when you change it, try the change in a fresh session and describe what you saw.
+The tests cover the staffing resolver, skill frontmatter and cross-host `.zip` packaging (`python3 scripts/package_skills.py`). The core skill is instructions only: when you change it, try the change in a fresh session and describe what you saw.
 
 [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
