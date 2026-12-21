@@ -104,7 +104,9 @@ On a quota rejection, the skill acts by itself:
 2. It re-dispatches at most once, at once, and only when the skill chose the route: the same model at exactly the same effort, on another route whose pool you stated `loose` or `normal`. It never moves to an unstated pool, never changes a route you chose, and never moves this session.
 3. Otherwise the build is held (`HOLD`), a review that was ready goes to the manual relay (`AWAITING_RELAY`), and a review not yet ready is held, each with any generated proposals. A proposal is never dispatched without your choice, and a relayed review is not retried by refresh or resume.
 
-Resume clears the session-only `out` marks and the re-dispatch count; what you stated yourself, including a pool you called `out`, stays. To restore a pool sooner, for example after your quota resets, state it again, such as `quota: codex normal`. A statement covering the rejected scope clears its `out` mark: a whole-route statement clears every such mark on that route, and a maker or model statement clears only marks inside it. Merely withdrawing an earlier statement clears no mark.
+Update both skills together. Status-only requests inspect existing records without running the resolver, writing turn markers or changing what disclosures are due. Continue with a working resume to restore staffing. Older versions can request writes even during status. If versions differ, align them before relying on read-only behavior. To roll back, install both skills from the last verified tag in a clean location and select that pair. Keep the latest project tracker, staffing chain and evidence intact.
+
+Working resume clears the session-only `out` marks and the re-dispatch count; what you stated yourself, including a pool you called `out`, stays. To restore a pool sooner, for example after your quota resets, state it again, such as `quota: codex normal`. A statement covering the rejected scope clears its `out` mark: a whole-route statement clears every such mark on that route, and a maker or model statement clears only marks inside it. Merely withdrawing an earlier statement clears no mark.
 
 ## Reading what the skill reports
 

@@ -43,6 +43,16 @@ Once work is approved, the tracker — not the latest message — is the record 
 
 ## Changing sessions
 
+For a read-only update, ask:
+
+```text
+Use milestone-flow. Resume from docs/TRACKER.md for status only.
+```
+
+The agent checks the recorded work against relevant current changes and reports gaps. Status leaves the tracker and staffing state alone. A later instruction to continue performs the deferred restoration. A general resume does not lift an explicit hold.
+
+On a long project the agent checks the current checkpoint, decisions in force and later changes. It follows specific evidence links when needed and widens the search if the record is ambiguous.
+
 Before you leave:
 
 ```text
@@ -124,6 +134,6 @@ Milestone Flow adds process, so it is a poor fit for quick, throwaway edits. It 
 python3 -m unittest discover -s tests
 ```
 
-The tests cover the staffing resolver. The core skill is instructions only: when you change it, try the change in a fresh session and describe what you saw.
+The tests cover the staffing resolver, core reading paths, links and revision consistency. The core skill is instructions only: when you change it, try the change in a fresh session and describe what you saw.
 
 [Changelog](CHANGELOG.md) · [MIT License](LICENSE)

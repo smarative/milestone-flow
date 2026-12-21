@@ -18,38 +18,29 @@ For schema or contract narrowing, assess existing values, writers, readers, and 
 
 On interruption or compaction, reread the current checkpoint and inspect the relevant workspace revision. Reconcile partial artifacts, in-flight operations and executor status through available authorized host tools; do not assume a worker was killed, parked or resumed. Unknown status is neither success nor failure and does not authorize repeating a side-effecting action or launching a duplicate worker. Preserve uncertainty and resolve ownership before replacement or retry. Save progress at meaningful task, delegation, review or transfer boundaries, not automatically after every tool call; a checkpoint alone does not establish completion or safe recovery. Do not trust remembered status over current evidence. If sources conflict, identify the disagreement and resolve it from authoritative decisions; ask only where intent remains unknown.
 
-On activation, context recovery or refresh, reconcile the evidence root and revision locators recorded in the project tracker; preserve valid legacy evidence. Before capturing, reusing, verifying or packaging durable evidence, load Checkpoint and evidence and bind its project-local storage convention before writing. Before proposing or performing storage compaction, also load Evidence compaction. These actions grant no migration or cleanup authority.
+On activation, context recovery or refresh, reconcile the evidence root and revision locators recorded in the project tracker; preserve valid legacy evidence. Before capturing, reusing, verifying or packaging durable evidence, load Checkpoint and evidence plus Capture and revision binding and bind its project-local storage convention before writing. Before proposing or performing storage compaction, also load Evidence compaction. These actions grant no migration or cleanup authority.
 
-## Minimal role card
+## PM decision loop
 
-Reuse or record this in the existing task record, not a new document per switch:
+At every delivery, audit result, or review return, PM performs the breakdown; the user supplies outcomes and product/authority decisions, not role-by-role tasks.
 
-```text
-Active role / task ID:
-Staffing: executor, model, effort and reason
-(plus decision path/hash when milestone-staffing is used):
-Mandate and expected deliverable:
-Inputs and settled decisions:
-Allowed actions and write scope:
-Permitted environments and applicable remote-write authorization:
-Verification and stop condition:
-```
+1. Compare the reported result with the current agreed scope and evidence revision. Distinguish confirmed defects from hypotheses, unverified facts, and optional preferences. A missing capability is not automatically a defect or a mandatory requirement.
+2. Classify every residual, linking its existing item where possible: **acceptance blocker** (cite the affected criterion), **authorized follow-up**, **user decision required**, or **advisory/deferred**. Record an owner and next action, or an explicit no-action/defer disposition. An authorized follow-up may also be the action that resolves a blocker. Do not turn these classifications into new work statuses.
+3. Record the verdict: scope completed, work status, self-check or independent review and evidence, acceptance with bounds, and unresolved dependencies. Confirmed unmet criteria require CHANGES REQUIRED on the affected delivery's authoritative record; a linked rework item must not leave that delivery misleadingly OPEN or ACCEPTED. Missing required verification without a confirmed unmet criterion keeps acceptance OPEN. Preserve DONE for a completed initial delivery when a linked rework item describes remaining work; do not pretend the rework is done. After a verified fix, mark the affected delivery OPEN pending its required re-review, then decide acceptance from the returned evidence. "Implementation-ready" requires evidence for the agreed implementation contract, including relevant mappings and interaction targets, not screenshots alone. A visual-only acceptance does not imply runtime readiness.
+4. Batch ready authorized corrections or investigations, choose the smallest suitable role, checkpoint its mandate, and switch to execution. Do not end with only a gap list, "tell me which role", or "shall I continue?" when the next action is already authorized and ready. Investigate technical unknowns using authorized inspection; ask plain-language questions only for unresolved intent, scope, or authority. Continue nonconflicting ready work while decisions are pending.
+5. After execution, route the changed revision through its recorded review requirements and repeat this loop. If no work is ready, state the concrete dependency or decision. If the agreed outcome is met, accept its supported scope and stop; do not promote advisory/deferred items into automatic work.
 
-PM may inspect source/evidence to judge scope and findings and maintain the authoritative tracker/checkpoint. Recording an already-decided verdict, receipt link, or current status is PM bookkeeping, not a separate execution task, delivery, or QA cycle. Substantive code, design, analysis, or contract changes and execution of technical checks require the appropriate execution role and recorded review requirements. This distinction never replaces required independent QA or overrides host permissions. Diagnosis may be an Engineer task rather than a new role. Do not impose software roles on research, design, editorial, or other projects.
+Before following up, honor explicit pause, handoff, status-only, and review-only requests. Autonomous continuation never overrides those requests, permissions, tool ownership, or independent review gates.
 
-Define the task before switching; do not use a role switch to justify unplanned work. Switch back when the task stops. If an optional interview would help but existing approved material suffices, continue the synthesis and ask about the interview separately.
+Keep one plainly labeled current entry per deliverable not yet accepted in the existing record: scope/revision, work status, acceptance bounds, actual blocker, owner/next action and evidence pointers. Update it in place instead of appending another CURRENT or next-action entry. When PM records ACCEPTED, that entry stops being current: lead it with one closed-ledger line (ID, accepted scope/revision, acceptance bounds, return/evidence links) and label its remaining detail as history; residuals keep their own linked items. When you next update the record, relabel legacy current entries of accepted deliverables as closed, in place. Mark previous statuses as history, not current instructions; keep settled decisions and accepted scope accessible. When history makes the tracker too long to read whole, use [Tracker archive](#tracker-archive). Within authorized documentation maintenance, link superseded working history when it obscures current state, preserving task IDs, provenance, acceptance bounds and evidence links. Check affected content and links before relocation; otherwise leave it in place and record the constraint. Never rewrite frozen evidence or infer cleanup authority. Human updates lead with decision, consequence and next action, not copied specifications or receipts.
 
-For delegated execution, reuse the current role card as the brief's source of truth and add only task-specific inputs, artifact/revision locators and return requirements. Supply applicable instructions, settled decisions, permissions, verification and stop conditions before execution; do not assume a separate context inherited them. Use exact references when the executor can access them; otherwise provide the necessary material or establish authorized access before dependent work. A summary cannot replace source material needed to judge the task. Do not copy the full production history or create a second role, tracker or orchestration layer merely for delegation. Return changed artifacts/revision, checks actually performed, evidence limits, blockers and unfinished operations; PM retains scope and acceptance decisions.
-
-## Retrieve source context
-
-Read known relevant source locations directly; otherwise start with focused text or symbol lookup appropriate to the material. Scope discovery to task-relevant inputs rather than the whole workspace by default, including dependencies, tests, policies or contrary evidence when needed. Use graph or semantic indexes selectively for relationship questions or recurring retrieval when their coverage and setup/update cost justify them, not as mandatory prerequisites or a new source of authority.
-
-Reuse suitably scoped indexes/caches instead of automatically rebuilding per prompt or session. When refresh is needed, use authorized, supported incremental mechanisms where appropriate; if the index is unavailable, stale or insufficient, fall back to source lookup. An empty or partial result does not prove absence. A cache hit, path, size or mtime does not prove source integrity or eliminate processing: verify relevant actual source and revision for changed or doubtful claims and whenever an existing freeze/review gate requires it, not by ritual hashing of the whole workspace.
-
-Return relevant locators/excerpts, not the entire index or report. This discovery budget never limits required baseline/action reading, complete review evidence or reviewer access. Indexing, refresh, installations, watchers, hooks and remote processing remain subject to existing scope and permissions; retrieval grants none. Do not claim performance or token savings from using an index alone.
+For confirmed defects, especially recurring ones, inspect existing checks before proposing prevention. If the failure is mechanically detectable, prefer a focused regression test or an existing lint/consistency check over another prose rule. Do not add a duplicate check, new tooling, or an unrelated cleanup by default. A check proves only what it actually observes: an evidence file's existence does not prove its contents or acceptance. If prevention exceeds the current mandate, link an advisory/follow-up with owner and next action; do not block an otherwise valid delivery on an optional improvement. For judgment-dependent failures, clarify the relevant contract or review criterion rather than pretending a mechanical check can decide it. Record the selected prevention and its verification limits in the existing defect/rework record.
 
 ## Checkpoint and evidence
+
+During orientation cite historical facts by revision, locator and limits. Verify changed or doubtful claims against the affected sources. Open archived history for a specific gap, conflict or dependency only. Search applicable archives before claiming absence. A path, timestamp or matching hash alone cannot establish coverage. For payload reuse, freeze, reconstruction or acceptance read Capture and revision binding in full. For QA returns inspect all required verdicts and substantiating evidence. Closure still needs the consistency pass.
+
+Maintain one current checkpoint in place. Replace stale reviewer state, next action and blocker, linking prior history instead of appending a timeline or duplicating receipts. Preserve outstanding handles, limits, decision links, staffing blocks, report lines, markers and lineage exactly. Never trim frozen records to fit. Recheck for concurrent edits before writing.
 
 Use a compact checkpoint:
 
@@ -77,7 +68,54 @@ Organize evidence by criterion or unit of judgment: claim, reviewed revision, ch
 
 PM records an already-decided verdict and evidence link in the current entry. This alone creates no new task, role, QA cycle, index or frozen evidence batch. Do not create a recursive chain of receipts for recording receipts; retain administrative/process history when a criterion, incident or project rule needs it. Preserve exact commands, outcomes and coverage for distinct executions even when output bytes match.
 
-### Capture and revision binding
+## Retrieve source context
+
+Read known relevant source locations directly; otherwise start with focused text or symbol lookup appropriate to the material. Scope discovery to task-relevant inputs rather than the whole workspace by default, including dependencies, tests, policies or contrary evidence when needed. Use graph or semantic indexes selectively for relationship questions or recurring retrieval when their coverage and setup/update cost justify them, not as mandatory prerequisites or a new source of authority.
+
+Reuse suitably scoped indexes/caches instead of automatically rebuilding per prompt or session. When refresh is needed, use authorized, supported incremental mechanisms where appropriate; if the index is unavailable, stale or insufficient, fall back to source lookup. An empty or partial result does not prove absence. A cache hit, path, size or mtime does not prove source integrity or eliminate processing: verify relevant actual source and revision for changed or doubtful claims and whenever an existing freeze/review gate requires it, not by ritual hashing of the whole workspace.
+
+Return relevant locators/excerpts, not the entire index or report. This discovery budget never limits required baseline/action reading, complete review evidence or reviewer access. Indexing, refresh, installations, watchers, hooks and remote processing remain subject to existing scope and permissions; retrieval grants none. Do not claim performance or token savings from using an index alone.
+
+## Tracker archive
+
+The tracker should be short enough to read whole on resume. When a file-based tracker passes about 500 lines or 60 KB, offer to archive it at the next safe boundary: a handoff, a closed milestone, or a resume before work restarts. Continue authorized work meanwhile. The first archive in a project needs the user's approval; record it in the tracker, and it covers later archives of the same file. A request for status only, or a tracker someone else is editing, defers it.
+
+Read Archive execution before carrying out an archive. The archive is a complete copy, and the tracker stays the only authority. Archiving changes where history lives. It never changes a status, acceptance, decision or authorization.
+
+## Minimal role card
+
+Before using a selected skill, inspect its instructions and record its inputs, outputs, evidence and permitted actions in this card. Resolve conflicts before execution. A skill supplies method only, never authority or acceptance.
+
+Reuse or record this in the existing task record, not a new document per switch:
+
+```text
+Active role / task ID:
+Staffing: executor, model, effort and reason
+(plus decision path/hash when milestone-staffing is used):
+Mandate and expected deliverable:
+Inputs and settled decisions:
+Allowed actions and write scope:
+Permitted environments and applicable remote-write authorization:
+Verification and stop condition:
+```
+
+PM may inspect source/evidence to judge scope and findings and maintain the authoritative tracker/checkpoint. Recording an already-decided verdict, receipt link, or current status is PM bookkeeping, not a separate execution task, delivery, or QA cycle. Substantive code, design, analysis, or contract changes and execution of technical checks require the appropriate execution role and recorded review requirements. This distinction never replaces required independent QA or overrides host permissions. Diagnosis may be an Engineer task rather than a new role. Do not impose software roles on research, design, editorial, or other projects.
+
+Define the task before switching; do not use a role switch to justify unplanned work. Switch back when the task stops. If an optional interview would help but existing approved material suffices, continue the synthesis and ask about the interview separately.
+
+For delegated execution, reuse the current role card as the brief's source of truth and add only task-specific inputs, artifact/revision locators and return requirements. Supply applicable instructions, settled decisions, permissions, verification and stop conditions before execution; do not assume a separate context inherited them. Use exact references when the executor can access them; otherwise provide the necessary material or establish authorized access before dependent work. A summary cannot replace source material needed to judge the task. Do not copy the full production history or create a second role, tracker or orchestration layer merely for delegation. Return changed artifacts/revision, checks actually performed, evidence limits, blockers and unfinished operations; PM retains scope and acceptance decisions.
+
+## Select review requirements before implementation
+
+Builders perform focused self-checks in every mode. PM records the review path, rationale, required checks, and revision scope before work starts:
+
+- Self-check can suffice for small, local, reversible changes with objective acceptance and no material behavior, security, data, or cross-flow impact, provided no existing gate requires independence. PM may accept that bounded scope with evidence, explicitly labeled self-check.
+- Require independent QA for authentication, authorization, payments, sensitive data, migrations, cross-flow behavior, ambiguous acceptance, conflicting evidence, or repeated rework. Milestone closure, UAT-readiness gates, and any previously agreed independent gate also require it.
+- If risk is unknown, investigate within a bounded task first. Do not classify unknown risk as low.
+
+Escalate review when new risk appears. Do not downgrade an agreed independent gate after seeing results, because a reviewer is unavailable, or to meet a deadline. Preserve settled acceptance criteria.
+
+## Capture and revision binding
 
 Before another durable capture, consult the existing claim/revision locator and relevant canonical candidates. Verify actual content identity, revision coverage, completeness, stability and the access needed for the claim; a path, size or mtime is insufficient. Reuse a matching accessible immutable payload by reference before writing another copy. Sharing payload bytes never merges distinct executions or their required provenance.
 
@@ -106,11 +144,7 @@ Mocked behavior is not real integration proof; static wiring is not runtime proo
 
 A limited acceptance must name its exact scope and link unresolved requirements to separate items. A milestone stays open while any required gate is unresolved. Do not weaken acceptance criteria after results arrive just to pass.
 
-## Tracker archive
-
-The tracker should be short enough to read whole on resume. When a file-based tracker passes about 500 lines or 60 KB, offer to archive it at the next safe boundary: a handoff, a closed milestone, or a resume before work restarts. Continue authorized work meanwhile. The first archive in a project needs the user's approval; record it in the tracker, and it covers later archives of the same file. A request for status only, or a tracker someone else is editing, defers it.
-
-The archive is a complete copy, and the tracker stays the only authority. Archiving changes where history lives. It never changes a status, acceptance, decision or authorization.
+## Archive execution
 
 1. **Copy first.** If the tracker holds credentials or tokens, stop and tell the user where, without repeating the value, before making a lasting copy. Continue under the same approval once the user has had it removed from the tracker or confirmed it is not real. Mention other personal data the archive will keep. Otherwise copy the whole tracker, byte for byte, to `<tracker name>-archive-<YYYY-MM-DD>.md` in the same folder, so its relative links keep working; add `-2`, `-3` if the name exists. Confirm both files have the same SHA-256. Give it the same privacy and version-control treatment as the tracker. Never edit or delete an archive.
 2. **Reconcile.** List every section heading of the copy and account for each one, not only those labeled current. Read in full every section that is not accepted or is from the latest period of work. For older closed sections, read the verdict and search the body for open, blocked or waiting wording; follow each hit until a later record settles it. Say in the report which sections you only searched. Where entries disagree, the latest dated record wins; list each conflict you resolved. Collect everything still in force: work not accepted, residuals and deferrals, blockers, running or partial reviews, questions waiting for the user, settled decisions, standing rules, authorization limits, and settings such as QA mode, fallback rule, lanes, evidence root and the active settings sources (config files and instruction files). If you cannot tell whether something is closed, keep it as open and say why.
@@ -125,7 +159,7 @@ The archive is a complete copy, and the tracker stays the only authority. Archiv
 5. **Replace.** Replace the tracker only if its SHA-256 still equals the archive's. If it changed, start again from step 1.
 6. **Report** the size before and after, the conflicts resolved, anything kept as uncertain, and the archive path. To undo, copy the archive back over the tracker.
 
-Afterwards, read the tracker whole and open an archive only to follow a ledger link or to search for a specific past fact. Search the archives before telling the user that no record exists.
+Verify the shortened tracker whole at replacement. On subsequent resumes use the normal size-sensitive procedure and open an archive only to follow a ledger link or to search for a specific past fact. Search the archives before telling the user that no record exists.
 
 ## Evidence compaction
 
@@ -148,16 +182,6 @@ Treat compaction as a separate batch, not tracker housekeeping. Existing evidenc
 8. Record actual before/after sizes, archive and payload verification, remap location, actions taken and remaining limits. Verify retained destinations again after unlinking. On a verification failure before unlinking, retain originals and report the failure. If a post-unlink check fails, stop further changes, preserve remaining copies and report the affected locators immediately.
 
 Without SHA-256, archive/extraction support, sufficient scratch space, complete reference knowledge or reviewer archive access, keep originals and defer the unsupported compaction action. Continue unrelated authorized work. No capacity pressure authorizes destructive fallback.
-
-## Select review requirements before implementation
-
-Builders perform focused self-checks in every mode. PM records the review path, rationale, required checks, and revision scope before work starts:
-
-- Self-check can suffice for small, local, reversible changes with objective acceptance and no material behavior, security, data, or cross-flow impact, provided no existing gate requires independence. PM may accept that bounded scope with evidence, explicitly labeled self-check.
-- Require independent QA for authentication, authorization, payments, sensitive data, migrations, cross-flow behavior, ambiguous acceptance, conflicting evidence, or repeated rework. Milestone closure, UAT-readiness gates, and any previously agreed independent gate also require it.
-- If risk is unknown, investigate within a bounded task first. Do not classify unknown risk as low.
-
-Escalate review when new risk appears. Do not downgrade an agreed independent gate after seeing results, because a reviewer is unavailable, or to meet a deadline. Preserve settled acceptance criteria.
 
 ## QA mode and dispatch lifecycle
 
@@ -249,22 +273,6 @@ If reviewer tooling requires an unrelated protocol, record a tooling blocker and
 Repair the review path first. Do not suggest waiving independent QA unless the user explicitly asks to change that gate. A deadline or unavailable reviewer does not count as that request.
 
 Keep the reviewed batch stable while QA runs. Independent work may continue if scopes do not conflict; disclose subsequent changes to reviewed artifacts.
-
-## PM decision loop
-
-At every delivery, audit result, or review return, PM performs the breakdown; the user supplies outcomes and product/authority decisions, not role-by-role tasks.
-
-1. Compare the reported result with the current agreed scope and evidence revision. Distinguish confirmed defects from hypotheses, unverified facts, and optional preferences. A missing capability is not automatically a defect or a mandatory requirement.
-2. Classify every residual, linking its existing item where possible: **acceptance blocker** (cite the affected criterion), **authorized follow-up**, **user decision required**, or **advisory/deferred**. Record an owner and next action, or an explicit no-action/defer disposition. An authorized follow-up may also be the action that resolves a blocker. Do not turn these classifications into new work statuses.
-3. Record the verdict: scope completed, work status, self-check or independent review and evidence, acceptance with bounds, and unresolved dependencies. Confirmed unmet criteria require CHANGES REQUIRED on the affected delivery's authoritative record; a linked rework item must not leave that delivery misleadingly OPEN or ACCEPTED. Missing required verification without a confirmed unmet criterion keeps acceptance OPEN. Preserve DONE for a completed initial delivery when a linked rework item describes remaining work; do not pretend the rework is done. After a verified fix, mark the affected delivery OPEN pending its required re-review, then decide acceptance from the returned evidence. "Implementation-ready" requires evidence for the agreed implementation contract, including relevant mappings and interaction targets, not screenshots alone. A visual-only acceptance does not imply runtime readiness.
-4. Batch ready authorized corrections or investigations, choose the smallest suitable role, checkpoint its mandate, and switch to execution. Do not end with only a gap list, "tell me which role", or "shall I continue?" when the next action is already authorized and ready. Investigate technical unknowns using authorized inspection; ask plain-language questions only for unresolved intent, scope, or authority. Continue nonconflicting ready work while decisions are pending.
-5. After execution, route the changed revision through its recorded review requirements and repeat this loop. If no work is ready, state the concrete dependency or decision. If the agreed outcome is met, accept its supported scope and stop; do not promote advisory/deferred items into automatic work.
-
-Before following up, honor explicit pause, handoff, status-only, and review-only requests. Autonomous continuation never overrides those requests, permissions, tool ownership, or independent review gates.
-
-Keep one plainly labeled current entry per deliverable not yet accepted in the existing record: scope/revision, work status, acceptance bounds, actual blocker, owner/next action and evidence pointers. Update it in place instead of appending another CURRENT or next-action entry. When PM records ACCEPTED, that entry stops being current: lead it with one closed-ledger line (ID, accepted scope/revision, acceptance bounds, return/evidence links) and label its remaining detail as history; residuals keep their own linked items. When you next update the record, relabel legacy current entries of accepted deliverables as closed, in place. Mark previous statuses as history, not current instructions; keep settled decisions and accepted scope accessible. When history makes the tracker too long to read whole, use [Tracker archive](#tracker-archive). Within authorized documentation maintenance, link superseded working history when it obscures current state, preserving task IDs, provenance, acceptance bounds and evidence links. Check affected content and links before relocation; otherwise leave it in place and record the constraint. Never rewrite frozen evidence or infer cleanup authority. Human updates lead with decision, consequence and next action, not copied specifications or receipts.
-
-For confirmed defects, especially recurring ones, inspect existing checks before proposing prevention. If the failure is mechanically detectable, prefer a focused regression test or an existing lint/consistency check over another prose rule. Do not add a duplicate check, new tooling, or an unrelated cleanup by default. A check proves only what it actually observes: an evidence file's existence does not prove its contents or acceptance. If prevention exceeds the current mandate, link an advisory/follow-up with owner and next action; do not block an otherwise valid delivery on an optional improvement. For judgment-dependent failures, clarify the relevant contract or review criterion rather than pretending a mechanical check can decide it. Record the selected prevention and its verification limits in the existing defect/rework record.
 
 ## Human interaction and completion
 

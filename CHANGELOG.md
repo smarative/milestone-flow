@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (unreleased candidate)
+
+- Resume checks current authority, relevant changes and outstanding operations before continuing. It follows archive links for specific gaps. Handoff and capture have separate reading paths.
+- Status-only turns defer staffing restoration and turn markers. Update both skills together if you use the add-on.
+- Existing checkpoints and evidence stay in place. No setup changes. The core remains Markdown only.
+- Synthetic trials measured less required reading. They did not establish faster resume. See the [known limits](docs/limits.md).
+
 ## 0.3.1 (2026-12-20)
 
 ### Fixed

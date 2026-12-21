@@ -1,19 +1,25 @@
 ---
 name: milestone-flow
-description: Use when the user requests adaptive project roles in one session, a milestone-flow handoff or resume in a fresh session, subagent or manual-relay QA, or review of a QA handoff. Also use when continuing an already activated milestone-flow session.
+description: Use when the user requests adaptive project roles in one session, a milestone-flow handoff or resume in a fresh session, subagent or manual-relay QA, or review of a QA handoff. Also use for ongoing milestone-flow sessions. On resume start with this skill and the tracker headings plus current checkpoint, not a full long tracker.
 ---
 
 # Milestone Flow
 
-Run one sequential production session with adaptive roles and risk-based review. Independent QA uses a fresh subagent or a separate session relayed by the user. This workflow applies across projects and disciplines. It does not override higher-priority instructions or grant tool permissions.
+One sequential production session with adaptive roles and risk-based review. Respect higher-priority instructions and host permissions.
 
 ## Start or resume
 
-This file is the always-visible operational core; read it in full. On activation, after context loss, and when the user requests a skill refresh, always load the [operating protocol](references/protocol.md) sections [Authority and continuity](references/protocol.md#authority-and-continuity) and [PM decision loop](references/protocol.md#pm-decision-loop) as a required baseline, plus the current authoritative project instructions, the project's config files when present, the effective [project settings](#project-settings) across those sources, and the checkpoint. This baseline is required reading, not optional indexing. A refresh reloads instructions and reconciles the current checkpoint; it does not restart completed work or expand authorization. Locate the project's existing instructions, decisions, specification, tracker, and evidence. Record their locations in the existing tracker; keep project state out of this installed skill.
+Batch resume reads with settings and later records. Select by heading directly. For a long tracker with work ready, read references/protocol.md from the start up to (excluding) “## Capture and revision binding”, references/session-transfer.md up to “## Handoff”, and references/staffing.md for the first role. Include scoped status and revision checks in that same batch. These ranges include archive eligibility. Combine checkpoint and role card in one concise edit, then proceed directly after the role announcement. For status use only required sections below.
+
+Probe known evidence roots for existence. Never enumerate batches during orientation. Follow specific links for gaps.
+
+Before opening task inputs, check the full current entry and later records for any owner pause, hold, review-only or scope limit, even in undated prose. A recorded pause blocks execution until explicitly released. A generic resume does not lift it. Classify status only before any workflow action, including add-on hooks. On status still read the required baseline and compare relevant live workspace drift against the checkpoint using read-only tools. Report inaccessible checks as unknown. Never write, dispatch or retry on status. On a later instruction to continue, finish the deferred working resume first. When the checkpoint names staffing artifacts and the add-on is installed, load it and run and validate resolver resume once before the first binding, even for this session. If restoration fails, report the blocker and hold dependent execution.
+
+Read this file fully. On activation, recovery or refresh load complete [Authority and continuity](references/protocol.md#authority-and-continuity) and [PM decision loop](references/protocol.md#pm-decision-loop), current project instructions, config and effective settings below, and the checkpoint. Locate existing decisions, specs, tracker and evidence. Record locations in the tracker when writing. Never store project state here.
 
 A `tracker:` line in the project settings names the tracker; otherwise use an existing issue board, spreadsheet, or document. If none exists, create one minimal local tracker following project conventions — `.milestone-flow/TRACKER.md`, or under `.devin/milestone-flow/` when only that legacy directory already holds flow state (`.devin/milestone-flow/` is the state directory earlier versions of this skill used; it is kept for continuity, not because of the host it names). Ask only when the project or authoritative source cannot be determined.
 
-Skill revision: `0.3.1`. Record it in each checkpoint and handoff you save.
+Skill revision: `0.4.0`. Record it in each checkpoint and handoff you save.
 
 ## Read by action
 
@@ -25,12 +31,16 @@ Load the whole linked [protocol](references/protocol.md) section to the next sam
 | Role switch or first edit/technical check | [Minimal role card](references/protocol.md#minimal-role-card); [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence); [Select review requirements before implementation](references/protocol.md#select-review-requirements-before-implementation) |
 | Choose the executor, model or effort for a role or a reviewer, or apply the user's choice of them | [Staffing](references/staffing.md), which loads the optional `milestone-staffing` skill when it is installed |
 | Capture, reuse, verify, export or relay durable evidence | [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
+| Perform tracker archive | [Tracker archive](references/protocol.md#tracker-archive) and [Archive execution](references/protocol.md#archive-execution) |
 | Propose or perform evidence packing, deduplication, relocation or removal, including capacity-driven cleanup | [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence); [Evidence compaction](references/protocol.md#evidence-compaction) |
-| Shorten a long tracker, offer to, or look up archived history | [Tracker archive](references/protocol.md#tracker-archive) |
+| Offer an archive or consult history | [Tracker archive](references/protocol.md#tracker-archive) |
 | Freezing artifacts or judging status/acceptance | [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
 | Independent QA dispatch, wait, replacement, or fallback | [Select review requirements before implementation](references/protocol.md#select-review-requirements-before-implementation); [QA mode and dispatch lifecycle](references/protocol.md#qa-mode-and-dispatch-lifecycle); [QA packet and return](references/protocol.md#qa-packet-and-return) |
 | QA return or rework verdict | [QA packet and return](references/protocol.md#qa-packet-and-return); [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
-| Handoff or resume | [Session transfer](references/session-transfer.md); [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
+| Refresh | [Input boundaries](references/session-transfer.md#input-boundaries) |
+| Resume or status | [Input boundaries](references/session-transfer.md#input-boundaries), [Resume](references/session-transfer.md#resume-reconcile-then-continue), [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
+| Handoff | Input boundaries, [Handoff](references/session-transfer.md#handoff-persist-provide-opener-stop), Checkpoint and evidence, Capture and revision binding |
+| Capture, reconstruct, freeze, reuse or verify payloads, or adjudicate acceptance | Also load [Capture and revision binding](references/protocol.md#capture-and-revision-binding) |
 | Closing a delivery/milestone or declaring readiness | [Human interaction and completion](references/protocol.md#human-interaction-and-completion); [Checkpoint and evidence](references/protocol.md#checkpoint-and-evidence) |
 
 The baseline sections always apply.
@@ -65,60 +75,20 @@ Add or change config files or instruction-file settings only when the user asks;
 
 ## Session actions
 
-Interpret `handoff` as "save a resumable checkpoint, output a filled opener, then stop" and `resume` as "reconcile saved state with the current workspace, then continue the next authorized action". Follow [session transfer](references/session-transfer.md) for either action, including natural-language requests to transfer or resume milestone-flow work.
-
-These are skill instructions, not registered host commands. Accept one action with an optional `qa=subagent` or `qa=relay` preference and a checkpoint reference. Clarify conflicting actions or invalid modes before taking action. Do not confuse a QA result handoff with a request to end the production session.
+Follow the action table for handoff (save checkpoint, provide opener, stop) or resume (reconcile then continue authorized work). These are natural language instructions, not host commands. Allow a checkpoint reference and optional QA preference. Resolve conflicting actions or invalid modes before acting. A QA return is review input.
 
 ## QA mode
 
-Interpret `qa=subagent` as permission to use an available, permitted fresh reviewer and automatically fall back to a copy-ready manual relay brief if it cannot run. `qa=relay` uses manual relay directly. These are workflow preferences, not guaranteed host CLI flags. Natural-language equivalents work; `milestone-flow:sub-agent` is an alias only if the host delivers that text to the skill.
-
-When the user or project rules out fallback, record `qa=subagent, no fallback`: if the reviewer cannot launch, keep the gate open, report the reason and ask, without presenting a relay.
-
-Persist the selection in the project checkpoint. An explicit selection overrides the saved mode; otherwise resume the saved mode, then the project setting, defaulting to `qa=relay` when both are absent. An unknown/conflicting option requires clarification before dispatch, not a guessed mode. Refresh preserves mode, review handles, and accepted work.
+Use qa=relay for a manual brief or qa=subagent (alias milestone-flow:sub-agent) for fresh authorized review with automatic relay on launch failure. With no fallback hold the gate and ask instead. Save the preference on checkpoint writes. Precedence as above, default relay. Changing mode never cancels an outstanding reviewer or waives independence.
 
 ## Route and switch
 
-Start as PM. Choose the smallest role set that the next deliverable needs; reuse existing role definitions and relevant installed skills. Designer, Engineer, Researcher, or Editor are examples, not a required roster.
-
-A role is a bounded responsibility, not a model, agent, tool, or session identity. Execute directly or through host-permitted delegation under that role's mandate; changing executor alone is not a role switch. Use the protocol's existing role card as the delegation brief, not a second workflow. Delegation never expands scope or permissions, and an executor's return is not acceptance. Choose each executor's model and effort, including when this session executes, by [Staffing](references/staffing.md); it never changes review eligibility.
-
-When a task needs an installed skill, select the smallest relevant set from the deliverable and its risk; inspect the skill's instructions and bound its inputs, outputs, evidence, and permitted actions in the role card before use. Resolve conflicts between the skill's instructions and this workflow before execution rather than loading every candidate; PM resolves, and unresolvable conflicts escalate to the user before execution. A skill supplies method, not expertise, acceptance, or authority.
-
-PM decides priorities, scope within the mandate, role assignments, and acceptance. PM reads evidence and maintains the authoritative tracker/checkpoint. Recording an already-decided verdict, receipt link, or current status stays with PM; bookkeeping alone does not create a role switch, task, delivery, or QA cycle. Substantive output or contract changes and technical checks still require the appropriate execution role and recorded review requirements; bookkeeping never substitutes for required QA. Routine role switches within approved scope need no new user permission.
-
-Before switching:
-
-1. Checkpoint completed work, remaining work, blockers, evidence revision, and next action.
-2. Record the next role's mandate, allowed actions/write scope, inputs, deliverable, verification, and stop condition before its first implementation or technical check. Include permitted environments and any existing remote-write authorization; do not reconstruct this card after execution.
-3. Announce the role and purpose briefly; load its relevant instructions and execute only that bounded task.
-
-Return to PM when the task is ready for review, blocked, or needs a scope decision. Switching roles never expands authority. Do not call same-session review independent QA.
-
-PM owns task breakdown, dependency ordering, role selection, and internal briefs. After a delivery, audit, or QA handoff, apply the operating protocol's decision loop: classify residuals, decide acceptance, and execute the next ready authorized batch without asking the user to assign roles or say "continue". Respect explicit pause, scope-limit, status-only, review-only, and handoff requests.
-
-Unknown technical facts call for bounded investigation. Unknown user intent or product scope calls for a plain-language question after checking existing decisions. Continue independent approved work beyond the task asked. Optional improvements and missing conveniences must not block the agreed outcome.
+Start as PM. Use one active production responsibility at a time. Select the smallest suitable roles and skills. Resolve instruction conflicts within authority or escalate. Before switching, checkpoint progress, revision, blockers and next action, record the complete role card including skill boundaries and review requirements, announce purpose, then execute only that mandate. Staff even local execution per the action table. A delegate uses that same card. Changing executor alone does not switch role. Return to PM for review, blockers and scope decisions. PM maintains records and decides acceptance. Recording a decided verdict needs no new role or QA.
 
 ## Track progress
 
-Maintain one authoritative record per deliverable: ID, scope/spec reference, owner, dependencies, work status, acceptance, evidence/revision, and next action.
-
-Work: `NOT STARTED / IN PROGRESS / BLOCKED / DONE`.
-Acceptance: `OPEN / ACCEPTED / CHANGES REQUIRED`.
-`PARTIAL` describes coverage, not activity.
-
-Backlog holds unselected/deferred work; active todos are a view of selected work, not a second status system. Update current entries; label superseded history. Preserve settled decisions and accepted scope. Separate residual work into linked items.
-
-Keep current scope, status, acceptance bounds, blocking residuals, and next owner/action ahead of iteration history in the existing record. Follow the protocol's document lifecycle: link completed role cards and superseded checkpoints as history when they obscure current state; do not copy whole receipts into the tracker. Close each batch with an evidence-bound verdict, not merely "iteration complete"; readiness claims must match the contract and checks actually covered. Before declaring a milestone ready, run the protocol's consistency pass over the record and resolve contradictions first.
-
-The existing tracker is a lookup from task ID to authoritative specification and decisions, relevant outputs, and revision-bound evidence paths; reuse existing fields and links rather than duplicating state or creating a new mandatory manifest. Read the current relevant checkpoint and inspect the affected workspace drift; do not scan or hash the whole workspace on each turn. Index entries, path existence, and modification times do not prove integrity: verify the specific artifacts behind changed or doubtful acceptance evidence, and never suppress checks a freeze, review gate, or consistency pass requires. Distinguish reusing captured historical facts from making a current workspace claim.
+Keep one authoritative entry per deliverable with ID, scope/spec, owner, dependencies, evidence/revision, next action and distinct statuses. Work is NOT STARTED / IN PROGRESS / BLOCKED / DONE. Acceptance is OPEN / ACCEPTED / CHANGES REQUIRED. PARTIAL describes coverage. Active todos reflect selected work. Keep deferred backlog separate. Apply the PM loop after each delivery, audit or review. Continue ready authorized work without asking for routine assignments. Respect explicit pauses and scope limits. Run the consistency pass before closure.
 
 ## Review and fallback
 
-Before implementation, PM records whether self-check suffices or independent QA is required and why, using the protocol's risk rules. The QA mode selects delivery, not whether review is required. Builders self-check; changing roles is not independent QA. Reviewer eligibility depends on fresh context, non-participation in implementing the reviewed revision, artifact access and revision-specific evidence, not host/tool/model labels. Unknown provenance leaves independence unverified; use the protocol's review path without weakening the gate. Existing independent gates cannot be downgraded unilaterally.
-
-For required independent QA, save a complete, revision-specific packet before launching a fresh reviewer or presenting it for relay. Follow the protocol's dispatch/failure lifecycle: explicit launch failure produces the full relay prompt without asking again (with `milestone-staffing` in use, a quota rejection may first get its one same-model re-dispatch); a timeout on a running agent requires status reconciliation, not a duplicate launch. Partial results retain their exact coverage and revision.
-
-Treat `@conversation: Role — DONE` as a handoff to review, not automatic acceptance. If content is absent, request it without guessing. Batch confirmed findings into one rework task. Keep acceptance open until the chosen review requirements cover the relevant revision; label self-check and independent review distinctly.
-
-Stop dependent work at an unresolved gate. Report the decision, evidence bounds, next role/action, and any necessary human question. Do not invent work when the agreed outcome is complete.
+Record review requirements before implementation. Builders self-check. Never downgrade an independent gate. Independence requires fresh context, non-participation, artifact access and revision-specific evidence. Unknown provenance leaves the gate open. Save a complete frozen packet before launch or relay. Reconcile timeouts before replacement. Treat @conversation returns as input, request missing material and inspect evidence before acceptance. Hold dependent work at open gates.

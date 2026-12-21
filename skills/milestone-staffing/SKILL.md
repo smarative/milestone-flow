@@ -5,7 +5,9 @@ description: Use when a milestone-flow session chooses an executor, reviewer, mo
 
 # Milestone Staffing
 
-Beta add-on to the `milestone-flow` skill. Skill revision: `0.3.1`; record it in each checkpoint and handoff you save. Use it to choose who executes a role or review: session or delegate, model and effort. It never changes review requirements, eligibility, scope or permissions; the `milestone-flow` protocol decides those. Role cards, checkpoints, the QA dispatch lifecycle and the manual relay named below are defined there. If `milestone-flow` is not installed, say so and stop.
+Check intent before every operation. For status only, inspect recorded choices and follow core read-only drift checks without writing anything. Skip turn markers, manifest generation, resume, updates and staging. Report uncertain bindings. This also applies with an older core. On the next working turn restore any pending resume once before binding and follow normal validation. Never retire unreported decisions.
+
+Beta add-on to the `milestone-flow` skill. Skill revision: `0.4.0`; record it in each checkpoint and handoff you save. Use it to choose who executes a role or review: session or delegate, model and effort. It never changes review requirements, eligibility, scope or permissions; the `milestone-flow` protocol decides those. Role cards, checkpoints, the QA dispatch lifecycle and the manual relay named below are defined there. If `milestone-flow` is not installed, say so and stop.
 
 `<skill>` below is the absolute path of the directory holding this file. The command lines use `python3` and POSIX `\` line continuations; on Windows use `py` or `python` as installed, with the shell's own continuation style or single-line commands.
 
@@ -46,7 +48,7 @@ python3 "<skill>/scripts/staffing.py" resolve \
 
 Statuses: `OK` dispatchable after validation; `ASK_USER` needs judgment; `HOLD` blocked; `AWAITING_RELAY` needs fallback; `PENDING_EXECUTOR` not evaluable; top-level `PARTIAL` is mixed. Never dispatch a proposal, alternative, queued binding or unresolved explicit choice as selected.
 
-At the start of each later user turn, first run `validate` with `--turn-start`, as the schema says. Draft the reply as a file; copy the decision reference and blocks verbatim into tracker/reply, summary-named blocks into the reply unchanged; validate both:
+At the start of each later working turn, first run `validate` with `--turn-start`, as the schema says. Draft the reply as a file; copy the decision reference and blocks verbatim into tracker/reply, summary-named blocks into the reply unchanged; validate both:
 
 ```text
 python3 "<skill>/scripts/staffing.py" validate \
